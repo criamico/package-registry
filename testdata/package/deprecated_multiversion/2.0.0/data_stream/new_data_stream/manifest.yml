@@ -1,0 +1,27 @@
+title: "Sample Logs"
+type: logs
+streams:
+  - input: filestream
+    title: "Collect sample logs via filestream"
+    description: Collect sample logs
+    template_path: filestream.yml.hbs
+    vars:
+      - name: paths
+        type: text
+        title: "Paths"
+        multi: true
+        required: true
+        show_user: true
+        default:
+          - /var/log/*.log
+      - name: data_stream.dataset
+        type: text
+        title: "Dataset name"
+        description: Dataset to write data to.
+        required: true
+        show_user: true
+        default: deprecated_multiversion.sample
+elasticsearch:
+  index_template:
+    mappings:
+      subobjects: false
